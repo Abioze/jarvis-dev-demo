@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulaire de contact</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+      h1 { font-size: 1.4rem; }
+      label { display: block; margin-top: 1rem; font-weight: 600; }
+      input, textarea { width: 100%; padding: 0.5rem; margin-top: 0.25rem; box-sizing: border-box; font: inherit; }
+      textarea { min-height: 120px; resize: vertical; }
+      .field-error { color: #c0392b; font-size: 0.85rem; margin-top: 0.25rem; min-height: 1rem; }
+      button { margin-top: 1.25rem; padding: 0.6rem 1.2rem; font: inherit; cursor: pointer; }
+      button[disabled] { opacity: 0.6; cursor: progress; }
+      .alert { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 6px; }
+      .alert.success { background: #e8f8ef; color: #1e7e45; border: 1px solid #b8e6c9; }
+      .alert.error { background: #fdecea; color: #b03028; border: 1px solid #f5c6c2; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Contactez-nous</h1>
+
+    <div id="alert" class="alert" role="status" hidden></div>
+
+    <form id="contact-form" novalidate>
+      <label for="name">Nom</label>
+      <input id="name" name="name" type="text" autocomplete="name" />
+      <div class="field-error" data-error-for="name"></div>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" />
+      <div class="field-error" data-error-for="email"></div>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message"></textarea>
+      <div class="field-error" data-error-for="message"></div>
+
+      <button type="submit">Envoyer</button>
+    </form>
+
+    <script>
+      const form = document.getElementById('contact-form');
+      const alertBox = document.getElementById('alert');
+      const button = form.querySelector('button[type="submit"]');
+
+      function clearErrors() {
+        document.querySelectorAll('.field-error').forEach((el) => (el.textContent = ''));
+        alertBox.hidden = true;
+        alertBox.className = 'alert';
+      }
+
+      function showFieldErrors(errors) {
+        Object.entries(errors || {}).forEach(([field, msg]) => {
+          const el = document.querySelector(`[data-error-for="${field}"]`);
+          if (el) el.textContent = msg;
+        });
+      }
+
+      function showAlert(type, message) {
+        alertBox.textContent = message;
+        alertBox.className = `alert ${type}`;
+        alertBox.hidden = false;
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearErrors();
+        button.disabled = true;
+
+        const payload = {
+          name: form.name.value,
+          email: form.email.value,
+          message: form.message.value,
+        };
+
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const result = await res.json();
+
+          if (result.ok) {
+            showAlert('success', result.message);
+            form.reset();
+          } else {
+            showFieldErrors(result.errors);
+            showAlert('error', result.message || 'Une erreur est survenue.');
+          }
+        } catch (_err) {
+          showAlert('error', 'Impossible de contacter le serveur. Réessayez.');
+        } finally {
+          button.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
