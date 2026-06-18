@@ -1,0 +1,190 @@
+:root {
+  --color-bg: #0f172a;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-border: #cbd5e1;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.18);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--color-text);
+  background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.card__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.card__subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* ----- Champs ----- */
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field__required {
+  color: var(--color-error);
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  color: var(--color-text);
+  background: #f8fafc;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field__input--textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.field__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: #fef2f2;
+}
+
+.field__input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.field__error {
+  min-height: 1.1rem;
+  margin: 0.3rem 0 0;
+  color: var(--color-error);
+  font-size: 0.82rem;
+}
+
+/* ----- Bouton ----- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.btn__spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ----- Bandeau de statut ----- */
+.status {
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status[data-tone="success"] {
+  padding: 0.75rem 1rem;
+  color: var(--color-success);
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.status[data-tone="failure"] {
+  padding: 0.75rem 1rem;
+  color: var(--color-error);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+/* ----- États globaux du formulaire ----- */
+.contact-form[data-state="loading"] .btn__label {
+  opacity: 0.85;
+}
+
+.contact-form[data-state="loading"] .btn__spinner {
+  display: inline-block;
+}
+
+.contact-form[data-state="loading"] .field__input {
+  pointer-events: none;
+  opacity: 0.85;
+}
