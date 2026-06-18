@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Jarvis</title>
+    <link rel="stylesheet" href="../styles/contact.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" aria-labelledby="contact-title">
+        <header class="card__header">
+          <h1 id="contact-title" class="card__title">Contactez-nous</h1>
+          <p class="card__subtitle">
+            Une question, une remarque ? Écrivez-nous, nous répondons vite.
+          </p>
+        </header>
+
+        <form
+          class="contact-form"
+          data-role="contact-form"
+          data-state="idle"
+          novalidate
+        >
+          <!-- Bandeau de statut (succès / échec / chargement) -->
+          <p
+            class="status"
+            data-role="status"
+            data-tone=""
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div class="field">
+            <label class="field__label" for="name">
+              Nom <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="error-name"
+            />
+            <p class="field__error" id="error-name" data-error-for="name" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="email">
+              Email <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              class="field__input"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="error-email"
+            />
+            <p class="field__error" id="error-email" data-error-for="email" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="message">
+              Message <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              class="field__input field__input--textarea"
+              id="message"
+              name="message"
+              rows="5"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="error-message"
+            ></textarea>
+            <p class="field__error" id="error-message" data-error-for="message" aria-live="polite"></p>
+          </div>
+
+          <button class="btn" type="submit" data-role="submit" aria-busy="false">
+            <span class="btn__label">Envoyer</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="../src/contact.js"></script>
+  </body>
+</html>
